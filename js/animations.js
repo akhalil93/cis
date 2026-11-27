@@ -173,7 +173,6 @@
       curtain(plate, 'l');
       sectionHead(sec);
       lines($('#trust-title'), { delay: 0.3 });
-      g.from($('.trust__note'), { autoAlpha: 0, x: 30, duration: 0.9, delay: 0.5, scrollTrigger: at(plate) });
       var slots = $$('.slot');
       g.from(slots, { autoAlpha: 0, y: 40, scale: 0.9, duration: 0.8, stagger: { each: 0.09, from: 'start' }, ease: 'back.out(1.5)', delay: 0.6, scrollTrigger: at(plate, 'top 70%') });
       slots.forEach(function (sl, i) {

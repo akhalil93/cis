@@ -60,3 +60,4 @@ Next step: owner supplies images/logo; then wire them, test GSAP animations in a
 - Footer wordmark: fits on mobile (no scrub offset, no clipping). Header button offset bug fixed.
 - Process illustration: PENDING APPROVAL. Two technically accurate options to be designed in Figma first; code unchanged until approved.
 Next step: user approves a Process option in Figma, then build it.
+- Client logos: 6 supplied logos converted to uniform off-white silhouettes (white/blue backgrounds removed, optical size normalised) in assets/images/clients/, wired into the Clients section. Process section stays as is (redesign dropped by client).

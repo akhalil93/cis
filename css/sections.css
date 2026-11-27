@@ -213,3 +213,6 @@
 
 .seg .guide{fill:none;stroke:var(--steel-600);stroke-width:1;stroke-dasharray:2 6}
 .svc-media__plate .svc-laser{z-index:5}
+
+.slot img{display:block;max-width:100%;height:auto;opacity:.92;transition:opacity .3s,transform .3s}
+.slot:hover img{opacity:1;transform:scale(1.04)}
