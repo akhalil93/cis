@@ -164,8 +164,8 @@
   .nav{display:none}.menu-btn{display:block}.header__in{height:72px}
   .logo__text small{display:none}
   .hero{align-items:flex-end;padding:112px 0 96px}
-  .hero__plate{left:var(--mx);right:var(--mx);width:auto;top:88px;bottom:auto;height:34vh}
-  .hero__content{margin-top:calc(34vh + 24px)}
+  .hero__plate{left:var(--mx);right:var(--mx);width:auto;top:88px;bottom:auto;height:clamp(220px,34vh,320px)}
+  .hero__content{margin-top:calc(clamp(220px,34vh,320px) + 24px)}
   .hero__content>*{max-width:100%}
   .hero .display{font-size:clamp(34px,10.4vw,48px)}
   .cta-row .btn{width:100%;justify-content:space-between}
