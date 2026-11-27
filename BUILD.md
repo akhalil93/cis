@@ -54,3 +54,9 @@ Still needed from the owner: official logo (replace `assets/icons/logo-mark.svg`
 (none yet)
 
 Next step: owner supplies images/logo; then wire them, test GSAP animations in a real browser, connect the form.
+
+## Feedback round (latest)
+- Hero laser line removed; replaced by an interactive heat-torch canvas on the hero plate (js/hero-heat.js): a torch follows the weld seam, pointer/touch leaves a heat-tint trail that cools.
+- Footer wordmark: fits on mobile (no scrub offset, no clipping). Header button offset bug fixed.
+- Process illustration: PENDING APPROVAL. Two technically accurate options to be designed in Figma first; code unchanged until approved.
+Next step: user approves a Process option in Figma, then build it.

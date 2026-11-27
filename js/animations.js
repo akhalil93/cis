@@ -106,11 +106,11 @@
     /* ================= HERO (plays after the loader) ================= */
     var heroTl = g.timeline({ paused: true, defaults: { ease: 'power3.out' } });
     window.CIS.hero = heroTl;
-    var heroPlate = $('[data-hero-plate] .plate'), heroImg = $('img', heroPlate || document);
-    var holes = $$('.hero .pf'), spark = $('.laser__spark'), rays = $('.laser__rays'), laserLine = $('.laser__line');
+    var heroPlate = $('[data-hero-plate] .plate'), heroImg = $('.heat', heroPlate || document) || $('img', heroPlate || document);
+    var holes = $$('.hero .pf');
     var heroCurtain = document.createElement('i'); heroCurtain.className = 'curtain'; heroCurtain.style.background = '#0B0D0F';
     if (heroPlate) heroPlate.appendChild(heroCurtain);
-    heroTl.from('.site-header .logo, .nav li, .site-header .btn, .menu-btn', { yPercent: -120, autoAlpha: 0, duration: 0.8, stagger: 0.06 }, 0)
+    heroTl.from('.site-header .logo, .nav li, .site-header .btn, .menu-btn', { yPercent: -120, autoAlpha: 0, duration: 0.8, stagger: 0.06, clearProps: 'transform' }, 0)
       .from('.header__seam', { scaleX: 0, transformOrigin: '0% 50%', duration: 1.4, ease: 'power3.inOut' }, 0.1)
       .fromTo(heroCurtain, { scaleX: 1 }, { scaleX: 0, transformOrigin: '100% 50%', duration: 1.4, ease: 'power4.inOut', onComplete: function () { heroCurtain.remove(); } }, 0.15);
     if (heroImg) heroTl.from(heroImg, { scale: 1.4, duration: 2.2, ease: 'power3.out' }, 0.15);
@@ -123,17 +123,12 @@
       .from('.ruler', { scaleX: 0, transformOrigin: '0% 50%', duration: 1.6, ease: 'power3.inOut' }, 1.2)
       .from('.plate-note', { autoAlpha: 0, y: 10, duration: 0.8 }, 1.6);
     if (holes.length) heroTl.from(holes, { scale: 0, transformOrigin: '50% 50%', duration: 0.7, ease: 'back.out(1.8)', stagger: { grid: [16, 8], from: 'end', amount: 1.2 } }, 0.9);
-    if (laserLine) {
-      heroTl.from(laserLine, { scaleX: 0, duration: 1.5, ease: 'none' }, 1.1)
-        .fromTo(spark, { autoAlpha: 0, scale: 0.3 }, { autoAlpha: 1, scale: 1, duration: 0.25 }, 2.5)
-        .fromTo(rays, { autoAlpha: 0, scale: 0.5, transformOrigin: '100% 50%' }, { autoAlpha: 1, scale: 1, duration: 0.3 }, 2.5);
-    }
+    /* the heat torch makes its first pass along the weld seam once the plate is open */
+    heroTl.add(function () { if (window.CIS && window.CIS.heatPass) window.CIS.heatPass(); }, 2.1);
     heroTl.add(function () {
       /* ambient loops once the intro has landed */
       if (heroImg) g.to(heroImg, { scale: 1.07, duration: 16, ease: 'sine.inOut', yoyo: true, repeat: -1 });
       if (holes.length) g.to(holes, { opacity: 0.35, duration: 1.8, ease: 'sine.inOut', yoyo: true, repeat: -1, stagger: { each: 0.05, grid: [16, 8], from: 'start' } });
-      if (spark) g.to(spark, { scale: 1.5, opacity: 0.7, duration: 0.45, ease: 'sine.inOut', yoyo: true, repeat: -1 });
-      if (rays) g.to(rays, { opacity: 0.35, scale: 0.88, transformOrigin: '100% 50%', duration: 0.3, ease: 'none', yoyo: true, repeat: -1 });
       g.to('.eyebrow__rule', { scaleX: 1.6, transformOrigin: '0% 50%', duration: 1.6, ease: 'sine.inOut', yoyo: true, repeat: -1 });
     }, '>');
 
@@ -141,7 +136,6 @@
     if (heroImg) g.to(heroImg, { yPercent: 9, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
     g.to('.hero__content', { yPercent: -14, autoAlpha: 0.2, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom 20%', scrub: true } });
     g.to('.hero__plate', { yPercent: -6, scale: 0.96, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-    g.to('.laser', { yPercent: 40, autoAlpha: 0, ease: 'none', scrollTrigger: { trigger: '.hero', start: '30% top', end: 'bottom top', scrub: true } });
     if (fine) {
       var hero = $('.hero'), hp = $('.hero__plate'), hc = $('.hero .display');
       var px = g.quickTo(hp, 'x', { duration: 1, ease: 'power3' }), py = g.quickTo(hp, 'y', { duration: 1, ease: 'power3' });
@@ -363,7 +357,6 @@
       /* slow image-fill drift */
       g.fromTo(wm, { backgroundPosition: '0% 30%' }, { backgroundPosition: '100% 70%', duration: 18, ease: 'sine.inOut', yoyo: true, repeat: -1 });
       g.from('.footer__legal > *', { autoAlpha: 0, y: 14, duration: 0.8, stagger: 0.1, scrollTrigger: at('.footer__legal', 'top 100%') });
-      g.to(wm, { y: -28, ease: 'none', scrollTrigger: { trigger: ft, start: 'top bottom', end: 'bottom bottom', scrub: true } });
     })();
 
     /* ================= LEFTOVER GENERIC HOOKS ================= */
