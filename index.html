@@ -16,6 +16,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap">
 
+  <script>
+    /* Loader is shown only when motion is allowed; failsafe removes it if scripts stall. */
+    (function(){var d=document.documentElement;
+      if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('has-loader');
+        setTimeout(function(){d.classList.remove('has-loader')},3500);}})();
+  </script>
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/sections.css">
 
@@ -37,6 +43,18 @@
   </script>
 </head>
 <body>
+  <div class="loader" data-loader aria-hidden="true">
+    <div class="loader__in">
+      <svg class="loader__beam" viewBox="0 0 320 120" fill="none">
+        <path class="lb-outline" d="M2 20H318V40H178V80H318V100H2V80H142V40H2Z"/>
+        <circle class="lb-hole" cx="40" cy="60" r="7"/><circle class="lb-hole" cx="80" cy="60" r="7"/>
+        <circle class="lb-hole" cx="240" cy="60" r="7"/><circle class="lb-hole" cx="280" cy="60" r="7"/>
+      </svg>
+      <div class="loader__bar"><i data-loader-fill></i></div>
+      <div class="loader__row"><span class="label label--amber">Core Ignite Steel</span><span class="label label--muted"><b data-loader-count>0</b>%</span></div>
+    </div>
+    <i class="loader__laser"></i>
+  </div>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- Global heat thread (desktop only) -->
@@ -158,13 +176,13 @@
           <i class="plate-outline plate-outline--tl-br about__o1" data-parallax="8"></i>
           <figure class="about__p1" data-wipe>
             <div class="plate plate--tl-br duo tex-steel">
-              <img src="assets/images/about-structure.jpg" alt="Structural steel frame under construction" loading="lazy" width="1024" height="1280" onerror="this.remove()">
+              <img src="assets/images/svc-structural.jpg" alt="Structural steel frame under construction" loading="lazy" width="1024" height="1280" onerror="this.remove()">
             </div>
             <figcaption class="label label--muted">Fig. 01 — Structural frame · placeholder imagery</figcaption>
           </figure>
           <figure class="about__p2" data-wipe>
             <div class="plate plate--tr-bl duo tex-steel">
-              <img src="assets/images/about-engineering.jpg" alt="Engineering drawings and a steel connection detail" loading="lazy" width="1024" height="1280" onerror="this.remove()">
+              <img src="assets/images/svc-engineering.jpg" alt="Engineering drawings and a steel connection detail" loading="lazy" width="1024" height="1280" onerror="this.remove()">
             </div>
             <i class="heatbar" aria-hidden="true"></i>
           </figure>

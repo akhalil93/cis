@@ -20,7 +20,7 @@
     var desktop = window.matchMedia('(min-width:1101px)').matches;
 
     /* ---------- Hero load timeline ---------- */
-    var tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    var tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
     var plate = $('[data-hero-plate] .plate');
     tl.from('.site-header', { yPercent: -100, duration: 0.8 }, 0)
       .from(plate, { clipPath: 'polygon(100% 0,100% 0,100% 100%,100% 100%,100% 100%,100% 0)', duration: 1.3, ease: 'power4.inOut' }, 0.1)
@@ -44,6 +44,27 @@
         .fromTo(rays, { autoAlpha: 0, scale: 0.6, transformOrigin: '100% 50%' }, { autoAlpha: 1, scale: 1, duration: 0.25 }, 2.35)
         .to([spark, rays], { autoAlpha: 0, duration: 0.6 }, 2.7);
     }
+
+    /* ---------- Loader: beam draws, counter runs, laser cuts the curtain open ---------- */
+    (function () {
+      var el = $('[data-loader]'), root = document.documentElement;
+      if (!el || !root.classList.contains('has-loader')) { tl.play(); return; }
+      var fill = $('[data-loader-fill]'), cnt = $('[data-loader-count]'), laserL = $('.loader__laser'), beam = $('.lb-outline');
+      var state = { v: 0 }, loaded = document.readyState === 'complete';
+      if (!loaded) window.addEventListener('load', function () { loaded = true; });
+      var lt = gsap.timeline({ onComplete: function () { root.classList.remove('has-loader'); gsap.set(el, { clearProps: 'all' }); tl.play(); } });
+      lt.to(state, { v: 90, duration: 1.4, ease: 'power2.out', onUpdate: render })
+        .to(beam, { fill: 'rgba(26,167,230,.18)', duration: 0.6 }, 0.8)
+        .add(function () { if (!loaded) lt.pause(); else lt.resume(); })
+        .to(state, { v: 100, duration: 0.4, ease: 'power1.in', onUpdate: render })
+        .to(laserL, { opacity: 1, scaleX: 1, duration: 0.5, ease: 'power2.inOut' })
+        .to('.loader__in', { autoAlpha: 0, duration: 0.25 }, '<0.2')
+        .to(el, { clipPath: 'inset(0 0 50% 0)', duration: 0.7, ease: 'power4.inOut' }, '>-0.05')
+        .to(laserL, { autoAlpha: 0, duration: 0.2 }, '<');
+      // resume once the page has fully loaded (paused only if load was slow)
+      window.addEventListener('load', function () { lt.resume(); });
+      function render() { var n = Math.round(state.v); cnt.textContent = n; gsap.set(fill, { scaleX: state.v / 100 }); }
+    })();
 
     /* ---------- Parallax (kept subtle) ---------- */
     $$('[data-parallax]').forEach(function (el) {

@@ -144,3 +144,17 @@ button,input,select,textarea{font:inherit;color:inherit}
   .hero__content{margin-top:calc(clamp(220px,34vh,320px) + 24px)}
   .hero .line>span{white-space:normal}
 }
+
+/* loader */
+.loader{display:none;position:fixed;inset:0;z-index:200;background:var(--carbon);align-items:center;justify-content:center}
+.has-loader .loader{display:flex}
+.has-loader body{overflow:hidden}
+.loader__in{width:min(360px,76vw);display:flex;flex-direction:column;gap:20px}
+.loader__beam{width:100%;height:auto;overflow:visible}
+.lb-outline{stroke:var(--cyan);stroke-width:1.5;fill:rgba(26,167,230,0);stroke-dasharray:1200;stroke-dashoffset:1200;animation:lbdraw 1.6s ease-out forwards}
+.lb-hole{stroke:var(--amber);stroke-width:1.5;fill:none}
+@keyframes lbdraw{to{stroke-dashoffset:0}}
+.loader__bar{height:3px;background:var(--steel-800);position:relative;overflow:hidden}
+.loader__bar i{position:absolute;inset:0;background:var(--heat);transform-origin:left;transform:scaleX(0)}
+.loader__row{display:flex;justify-content:space-between}
+.loader__laser{position:absolute;left:0;right:0;top:50%;height:2px;background:var(--amber);box-shadow:0 0 16px var(--amber);transform:scaleX(0);transform-origin:left;opacity:0}

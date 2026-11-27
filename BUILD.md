@@ -16,6 +16,7 @@ Tokens (css/main.css `:root`): carbon #0B0D0F, gunmetal #161B20, steel 800/600/4
 ## Parts and status
 | Part | Status |
 |---|---|
+| Loader (beam draw, counter, laser curtain) | built, untested (needs GSAP) |
 | Header + mobile menu | built, layout tested (screenshots) |
 | Hero | tested (desktop screenshot, no-GSAP state) |
 | Clients | built, layout tested |
@@ -33,16 +34,9 @@ Tokens (css/main.css `:root`): carbon #0B0D0F, gunmetal #161B20, steel 800/600/4
 Hero: plate chamfer expansion, perforation holes scale out right to left, laser line draws with spark, masked H1 lines. Thread: scroll-progress heat line (desktop). Seams draw on enter. Capabilities: amber laser line wipes between plates (120 ms hover debounce). Projects: wipes, outlined numerals, parallax ≤8%. Process: pin +=400%, scrub 1, four staged reveals (desktop only; stacked on tablet/mobile). Footer: wordmark chars rise. All disabled under `prefers-reduced-motion`.
 
 ## Assets the owner must supply
-| File | Folder | Size |
-|---|---|---|
-| hero-weld.jpg | assets/images | 1200×1400 |
-| about-structure.jpg, about-engineering.jpg | assets/images | 1024×1280 |
-| svc-structural, svc-engineering, svc-aluminum-glass, svc-cast-aluminum, svc-laser, svc-stainless (.jpg) | assets/images | 1024×1280 |
-| project-himalaya.jpg | assets/images | 1024×1280 |
-| project-awqaf.jpg, project-innovo-layan.jpg | assets/images | 1536×1024 |
-| Client logos (6 slots in index.html "Clients") | assets/images | SVG/PNG, supply and wire up |
-| Official logo | assets/icons/logo-mark.svg (replace) | SVG |
-Compressed WebP/JPG under ~400 KB. Missing images fall back to CSS textures.
+Export from Figma page **"Assets — Export"**, frame "Website Assets — select all children and export". Select all child frames, Export (JPG, 1x), and put the files in `assets/images/` — names already match the code:
+hero-weld, svc-structural (also used in About), svc-engineering (also used in About), svc-aluminum-glass, svc-cast-aluminum, svc-laser, svc-stainless, project-himalaya, project-awqaf, project-innovo-layan (.jpg). Two extra textures (texture-brushed-steel, texture-steel-extra) are exported too but not used yet.
+Still needed from the owner: official logo (replace `assets/icons/logo-mark.svg`) and the 6 client logos. These Figma images are AI placeholders: swap for real project photography before launch.
 
 ## Placeholders to fill
 - Contact form has no backend: add an endpoint (e.g. Cloudflare Worker / form service) in `js/main.js` submit handler.
