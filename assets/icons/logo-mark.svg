@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 34" fill="none">
+  <title>Core Ignite Steel — placeholder mark (replace with official logo)</title>
+  <defs>
+    <linearGradient id="g" x1="0" y1="34" x2="44" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0B6FB8"/><stop offset=".45" stop-color="#1AA7E6"/><stop offset=".75" stop-color="#F5A623"/><stop offset="1" stop-color="#E8601C"/>
+    </linearGradient>
+  </defs>
+  <path d="M0 0H30L44 14V34H14L0 20Z" fill="url(#g)"/>
+  <path d="M10 10H28L34 16V24H16L10 18Z" fill="#0B0D0F"/>
+</svg>
