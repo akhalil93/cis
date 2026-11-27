@@ -99,7 +99,7 @@
 .seg .bolts circle{fill:var(--amber)}
 .stage__txt .h-s{font-size:26px;letter-spacing:-.005em}
 .stage__txt{padding:0 24px 0 0;display:flex;flex-direction:column;gap:8px}
-.stage__txt::before{content:"";display:block;height:3px;margin-bottom:18px;background:var(--heat);background-size:400% 100%;background-position:calc(var(--i)*33.3333%) 0}
+.stage__bar{display:block;height:3px;margin-bottom:18px;background:var(--heat);background-size:400% 100%;background-position:calc(var(--i)*33.3333%) 0;transform-origin:left}
 .stage__txt p:last-child{color:var(--steel-200);font-size:15px;max-width:30ch}
 
 /* why */
@@ -211,3 +211,6 @@
   .form__foot .btn{width:100%;justify-content:space-between}
   .footer{padding-top:64px}.footer__cols{grid-template-columns:1fr;gap:32px}
 }
+
+.seg .guide{fill:none;stroke:var(--steel-600);stroke-width:1;stroke-dasharray:2 6}
+.svc-media__plate .svc-laser{z-index:5}

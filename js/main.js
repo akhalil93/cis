@@ -17,11 +17,23 @@
   function setMenu(open) {
     btn.setAttribute('aria-expanded', open); btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     menu.hidden = !open; document.body.style.overflow = open ? 'hidden' : '';
+    if (window.CIS && window.CIS.pause) window.CIS.pause(open);
   }
   btn.addEventListener('click', function () { setMenu(btn.getAttribute('aria-expanded') !== 'true'); });
   $$('a', menu).forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
   window.addEventListener('resize', function () { if (window.innerWidth > 760) setMenu(false); });
+
+  /* In-page links use the smoother when present */
+  $$('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var id = a.getAttribute('href'); if (!id || id === '#') return;
+      var t = id === '#top' ? 0 : $(id); if (t === null) return;
+      e.preventDefault();
+      if (window.CIS && window.CIS.scrollTo) window.CIS.scrollTo(t);
+      else if (t === 0) window.scrollTo({ top: 0, behavior: 'smooth' }); else t.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
 
   /* Perforation "laser-cut dissolve": circle grid, radius shrinks left to right */
   $$('[data-perf]').forEach(function (el) {
@@ -77,6 +89,7 @@
       if (bad) { status.className = 'form__status is-error'; status.textContent = 'Please complete the required fields.'; return; }
       status.className = 'form__status';
       status.textContent = 'Thank you. This demo form is not connected yet — email sales@coreignitesteel.com to reach the team.';
+      if (window.gsap) window.gsap.fromTo(status, { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: 'power3.out' });
     });
   }
 })();

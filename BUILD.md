@@ -9,14 +9,14 @@ Tokens (css/main.css `:root`): carbon #0B0D0F, gunmetal #161B20, steel 800/600/4
 
 ## Stack decisions
 - Plain HTML/CSS/JS, no build (matches Figma code layer publishing).
-- GSAP 3.12.5 + ScrollTrigger from **CDN** (local download was blocked in the build sandbox). Fallback loader tries `js/vendor/gsap.min.js` and `js/vendor/ScrollTrigger.min.js`. **To self-host: put those two files in `js/vendor/`.**
+- GSAP 3.15.1 is **self-hosted** in `js/vendor/` (gsap, ScrollTrigger, ScrollSmoother, SplitText, DrawSVG). No CDN. All GSAP plugins are free under the GSAP standard license.
 - Fonts via Google Fonts link (download blocked). To self-host: put Archivo and IBM Plex Mono WOFF2 files in `assets/fonts/` and add @font-face.
 - Behaviour (`js/main.js`) is separate from motion (`js/animations.js`); content is visible if GSAP fails.
 
 ## Parts and status
 | Part | Status |
 |---|---|
-| Loader (beam draw, counter, laser curtain) | built, untested (needs GSAP) |
+| Loader (beam draw, counter, laser curtain) | tested (Chrome) |
 | Header + mobile menu | built, layout tested (screenshots) |
 | Hero | tested (desktop screenshot, no-GSAP state) |
 | Clients | built, layout tested |
@@ -28,9 +28,12 @@ Tokens (css/main.css `:root`): carbon #0B0D0F, gunmetal #161B20, steel 800/600/4
 | Contact form | built, not viewed; client validation only |
 | Footer | built, not viewed |
 | Mobile 390 / tablet 768 | built, partly viewed |
-| GSAP animations | **built, untested** — CDN unreachable in sandbox |
+| GSAP animations + ScrollSmoother | tested in real Chrome at 1440 and 390 by scrolling through and screenshotting; not tested on real devices, Safari or Firefox; reduced-motion path not tested |
 
-## Animation plan
+## Animation plan (implemented in js/animations.js)
+Smooth scroll (ScrollSmoother, data-speed/data-lag parallax), header hides on scroll down, magnetic buttons, SplitText line reveals, curtain reveals on every plate, DrawSVG on hex icons and process beam, pinned scrubbed process (stage 1 plays on entry, 2–4 scrubbed), hero intro + ambient loops + mouse parallax, capabilities laser wipe, project hover, form focus feedback, footer wordmark rise + drift.
+
+Original plan notes:
 Hero: plate chamfer expansion, perforation holes scale out right to left, laser line draws with spark, masked H1 lines. Thread: scroll-progress heat line (desktop). Seams draw on enter. Capabilities: amber laser line wipes between plates (120 ms hover debounce). Projects: wipes, outlined numerals, parallax ≤8%. Process: pin +=400%, scrub 1, four staged reveals (desktop only; stacked on tablet/mobile). Footer: wordmark chars rise. All disabled under `prefers-reduced-motion`.
 
 ## Assets the owner must supply
