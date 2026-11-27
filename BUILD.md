@@ -38,6 +38,10 @@ Export from Figma page **"Assets — Export"**, frame "Website Assets — select
 hero-weld, svc-structural (also used in About), svc-engineering (also used in About), svc-aluminum-glass, svc-cast-aluminum, svc-laser, svc-stainless, project-himalaya, project-awqaf, project-innovo-layan (.jpg). Two extra textures (texture-brushed-steel, texture-steel-extra) are exported too but not used yet.
 Still needed from the owner: official logo (replace `assets/icons/logo-mark.svg`) and the 6 client logos. These Figma images are AI placeholders: swap for real project photography before launch.
 
+## Round 1 feedback (done)
+- Code had light sections not in the design. Fixed: all sections are carbon/gunmetal; light brushed-steel plates only in Clients, Why and the contact form. Fonts, sizes, hero layout, logo slashes, projects numerals, process labels, footer wordmark (weld image fill) aligned to Figma node 12:53.
+- Uploaded images wired in and recompressed (16 MB to 2.4 MB, same names).
+
 ## Placeholders to fill
 - Contact form has no backend: add an endpoint (e.g. Cloudflare Worker / form service) in `js/main.js` submit handler.
 - Project descriptions, client logos, About copy supporting text (drafted from existing site facts — please review).

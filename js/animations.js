@@ -33,7 +33,7 @@
     var holes = $$('.hero .pf');
     if (holes.length) {
       tl.from(holes, { scale: 0, transformOrigin: '50% 50%', duration: 0.6, ease: 'back.out(1.6)',
-        stagger: { grid: [16, 12], from: 'end', amount: 1.1 } }, 0.9);
+        stagger: { grid: [16, 8], from: 'end', amount: 1.1 } }, 0.9);
     }
 
     /* laser line draws left to right, spark and streaks burst at the tip */
@@ -130,12 +130,10 @@
     /* ---------- Process: pinned, scrubbed single member (desktop only) ---------- */
     var proc = $('.process__pin'), stages = $$('.stage');
     if (proc && desktop) {
-      var heat = $('.member__heat i');
       var segs = stages.map(function (s) { return $('.seg', s); });
       var txt = stages.map(function (s) { return $('.stage__txt', s); });
       var pt = gsap.timeline({ defaults: { ease: 'none' },
         scrollTrigger: { trigger: '.process', start: 'top top', end: '+=400%', scrub: 1, pin: true, anticipatePin: 1 } });
-      gsap.set(heat, { scaleX: 0 });
       // stage 0 visible as dashed outline; later stages start hidden
       segs.forEach(function (s, i) { if (i > 0) gsap.set(s, { autoAlpha: 0 }); });
       txt.forEach(function (t, i) { if (i > 0) gsap.set(t, { autoAlpha: 0.15 }); });
@@ -146,16 +144,15 @@
           pt.fromTo(segs[i], { x: -24 }, { x: 0, duration: 0.5 }, at);
           pt.to(txt[i], { autoAlpha: 1, duration: 0.3 }, at + 0.1);
         }
-        pt.to(heat, { scaleX: (i + 1) / stages.length, duration: 1 }, at);
       });
       pt.to({}, { duration: 0.4 });
     }
 
     /* ---------- Footer wordmark ---------- */
-    var chars = $$('.wordmark .ch');
-    if (chars.length) {
-      gsap.from(chars, { yPercent: 105, duration: 0.9, stagger: 0.03, ease: 'power4.out',
-        scrollTrigger: { trigger: '.wordmark', start: 'top 95%', once: true } });
+    var wm = $('.wordmark');
+    if (wm) {
+      gsap.from(wm, { yPercent: 100, duration: 1.2, ease: 'power4.out',
+        scrollTrigger: { trigger: wm, start: 'top 95%', once: true } });
     }
     gsap.from('.dots--footer', { scaleX: 0, transformOrigin: 'left', duration: 1.2, ease: 'power3.out',
       scrollTrigger: { trigger: '.dots--footer', start: 'top 95%', once: true } });

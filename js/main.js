@@ -25,23 +25,13 @@
 
   /* Perforation "laser-cut dissolve": circle grid, radius shrinks left to right */
   $$('[data-perf]').forEach(function (el) {
-    var cols = 12, rows = 16, W = 600, H = 800, s = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid slice" aria-hidden="true">';
+    var cols = 8, rows = 16, W = 400, H = 800, s = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid slice" aria-hidden="true">';
     for (var r = 0; r < rows; r++) for (var c = 0; c < cols; c++) {
-      var k = 1 - c / (cols - 1), rad = 3 + k * 17;
+      var k = 1 - c / (cols - 1), rad = 1.6 + k * 6.4;
       s += '<circle class="pf" cx="' + (25 + c * 50) + '" cy="' + (25 + r * 50) + '" r="' + rad.toFixed(1) + '"/>';
     }
     el.innerHTML = s + '</svg>';
   });
-
-  /* Wordmark characters (for masked rise) */
-  var wm = $('[data-wordmark]');
-  if (wm) {
-    var t = wm.textContent; wm.textContent = '';
-    t.split('').forEach(function (ch) {
-      var sp = document.createElement('span'); sp.className = 'ch'; sp.setAttribute('aria-hidden', 'true');
-      sp.textContent = ch === ' ' ? ' ' : ch; wm.appendChild(sp);
-    });
-  }
 
   /* Capabilities: tabs (hover/focus/click), 120 ms debounce on hover */
   var svcs = $$('.svc'), btns = $$('.svc__btn'), layers = $$('.svc-layer'), bars = $$('.svc-progress i'), count = $('[data-svc-count]');
